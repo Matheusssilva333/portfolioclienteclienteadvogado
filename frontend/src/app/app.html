@@ -1,0 +1,300 @@
+<header class="navbar">
+  <div class="container nav-content">
+    <a href="#inicio" class="brand">
+      <span class="brand-mark">SS</span>
+      <span class="brand-text">
+        <strong>{{ portfolio().profile.shortName }}</strong>
+        <small>{{ portfolio().profile.company }}</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#formacao">Formação</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#contato" class="btn-nav">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <span class="dot" [class.online]="apiConnected()"></span>
+          {{ portfolio().profile.company }} • Criador do Simas
+        </div>
+
+        <h1>{{ portfolio().profile.name }}</h1>
+        <p class="headline">{{ portfolio().profile.headline }}</p>
+        <p class="tagline">{{ portfolio().profile.tagline }}</p>
+
+        <div class="hero-actions">
+          <a href="#projetos" class="btn btn-primary">Conhecer o Simas</a>
+          <a href="#contato" class="btn btn-secondary">Falar com Ícaro</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>Grupo SS</strong>
+            <span>Fundador & Diretor</span>
+          </div>
+          <div class="metric">
+            <strong>Simas</strong>
+            <span>Software de Perícias</span>
+          </div>
+          <div class="metric">
+            <strong>3+</strong>
+            <span>Certificações Cyber</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img [src]="portfolio().profile.photoUrl" [alt]="portfolio().profile.name" />
+        </div>
+        <div class="floating-badge">
+          <span class="badge-label">Especialidade</span>
+          <strong>Direito • Código • Segurança</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre / Pilares -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Atuação Multidisciplinar</span>
+        <h2>Rigores Jurídico, Técnico e Cibernético</h2>
+        <p>Uma abordagem integrada para projetos que exigem conformidade legal, engenharia sólida e proteção contra ameaças.</p>
+      </div>
+
+      <div class="cards-grid three-cols">
+        @for (pillar of portfolio().profile.pillars; track pillar.title) {
+          <article class="card pillar-card">
+            <div class="pillar-accent"></div>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Ecossistema</span>
+        <h2>Projetos & Empresa</h2>
+        <p>Tecnologia proprietária e liderança executiva voltadas para impacto real.</p>
+      </div>
+
+      <div class="cards-grid two-cols">
+        @for (project of portfolio().projects; track project.id) {
+          <article class="card project-card">
+            <div class="project-top">
+              <span class="badge">{{ project.badge }}</span>
+            </div>
+            <h3>{{ project.name }}</h3>
+            <p class="project-subtitle">{{ project.subtitle }}</p>
+            <p class="project-desc">{{ project.description }}</p>
+
+            <ul class="project-highlights">
+              @for (item of project.highlights; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+
+            <div class="tags">
+              @for (tag of project.tech; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Formação -->
+  <section id="formacao" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Trajetória Acadêmica</span>
+        <h2>Formação</h2>
+        <p>Base sólida em Ciências Jurídicas e Engenharia da Computação.</p>
+      </div>
+
+      <div class="timeline">
+        @for (edu of portfolio().education; track edu.institution) {
+          <article class="timeline-item card">
+            <div class="timeline-meta">
+              <span class="status-badge" [class.active]="edu.status === 'Em andamento'">
+                {{ edu.status }}
+              </span>
+              <span class="period">{{ edu.period }}</span>
+            </div>
+            <h3>{{ edu.degree }}</h3>
+            <p class="institution">{{ edu.institution }}</p>
+            <a [href]="edu.url" target="_blank" rel="noopener noreferrer" class="ext-link">
+              Ver instituição no LinkedIn →
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificações -->
+  <section id="certificacoes" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Evidências & Credenciais</span>
+        <h2>Certificações em Cybersecurity</h2>
+        <p>Clique em qualquer certificado para visualizar em alta resolução.</p>
+      </div>
+
+      <div class="cards-grid three-cols">
+        @for (cert of portfolio().certificates; track cert.id) {
+          <article class="card cert-card" (click)="openCertificate(cert)">
+            <div class="cert-image-wrap">
+              <img [src]="cert.imageUrl" [alt]="cert.title" />
+            </div>
+            <div class="cert-body">
+              <span class="cert-issuer">{{ cert.issuer }}</span>
+              <h3>{{ cert.title }}</h3>
+              <p class="cert-meta">{{ cert.date }} • {{ cert.hours }}</p>
+              @if (cert.verifyUrl) {
+                <a
+                  [href]="cert.verifyUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ext-link"
+                  (click)="$event.stopPropagation()"
+                >
+                  Verificar credencial ({{ cert.verifyCode }}) →
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-kicker">Contato Direto</span>
+        <h2>Vamos conversar sobre seu projeto?</h2>
+        <p>
+          Disponível para consultorias em tecnologia, direito digital, cibersegurança e parcerias através do
+          <strong>{{ portfolio().profile.company }}</strong>.
+        </p>
+
+        <div class="api-status">
+          <span class="dot" [class.online]="apiConnected()"></span>
+          <span>
+            API Flask: {{ apiConnected() ? 'Conectada (127.0.0.1:5000)' : 'Modo offline (dados locais)' }}
+          </span>
+        </div>
+      </div>
+
+      <form class="card contact-form" (ngSubmit)="submitContact()">
+        <div class="form-group">
+          <label for="name">Nome completo</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            [(ngModel)]="contactForm.name"
+            placeholder="Seu nome"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="contactForm.email"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Assunto</label>
+          <input
+            id="subject"
+            name="subject"
+            type="text"
+            [(ngModel)]="contactForm.subject"
+            placeholder="Ex.: Simas, Consultoria ou Parceria"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensagem</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            [(ngModel)]="contactForm.message"
+            placeholder="Descreva brevemente sua necessidade..."
+            required
+          ></textarea>
+        </div>
+
+        @if (submitMessage()) {
+          <div
+            class="form-feedback"
+            [class.success]="submitStatus() === 'success'"
+            [class.error]="submitStatus() === 'error'"
+          >
+            {{ submitMessage() }}
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary full-width" [disabled]="submitting()">
+          {{ submitting() ? 'Enviando...' : 'Enviar Mensagem' }}
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <p>© {{ currentYear }} {{ portfolio().profile.name }} — {{ portfolio().profile.company }}.</p>
+    <p class="footer-sub">Desenvolvido com Angular CLI & Python Flask.</p>
+  </div>
+</footer>
+
+@if (selectedCertificate(); as cert) {
+  <div class="modal-backdrop" (click)="closeCertificate()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" type="button" (click)="closeCertificate()" aria-label="Fechar">×</button>
+      <img [src]="cert.imageUrl" [alt]="cert.title" />
+      <div class="modal-caption">
+        <h3>{{ cert.title }}</h3>
+        <p>{{ cert.issuer }} • {{ cert.date }} • {{ cert.hours }}</p>
+        @if (cert.verifyUrl) {
+          <a [href]="cert.verifyUrl" target="_blank" rel="noopener noreferrer" class="ext-link">
+            Abrir verificação oficial →
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+}
